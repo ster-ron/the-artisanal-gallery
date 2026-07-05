@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Artisanal Gallery — A Destination Concept Store, Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171F19;
+    --ivory:#F1ECE0;
+    --brass:#B9873C;
+    --clay:#A34B2D;
+    --forest:#25392F;
+    --ink-soft:#232D26;
+    --line: rgba(185,135,60,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .tag{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:11px;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    background:rgba(23,31,25,0.0);
+    transition:background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+    color:var(--ivory);
+    mix-blend-mode:normal;
+  }
+  nav.scrolled{
+    background:rgba(23,31,25,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 32px;
+  }
+  .wordmark{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:450;
+    letter-spacing:0.01em;
+  }
+  .wordmark em{font-style:italic; color:var(--brass);}
+  .navlinks{display:flex; gap:30px; align-items:center;}
+  .navlinks a{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    text-decoration:none;
+    opacity:0.85;
+    transition:opacity 0.2s ease;
+  }
+  .navlinks a:hover{opacity:1; color:var(--brass);}
+  .navlinks a.cta{
+    border:1px solid var(--brass);
+    padding:9px 16px;
+    border-radius:2px;
+    opacity:1;
+  }
+  .navtoggle{display:none; background:none; border:0; color:var(--ivory); font-size:22px; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 82% 8%, rgba(185,135,60,0.16), transparent 45%),
+      var(--ink);
+    color:var(--ivory);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:140px 32px 0;
+    position:relative;
+  }
+  .hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+    width:100%;
+    padding-bottom:90px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    color:var(--brass);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:28px;
+  }
+  .hero .eyebrow::before{
+    content:'';
+    display:inline-block;
+    width:34px; height:1px;
+    background:var(--brass);
+  }
+  .hero h1{
+    font-size:clamp(42px, 7.4vw, 96px);
+    max-width:920px;
+    font-weight:400;
+  }
+  .hero h1 .accent{
+    font-style:italic;
+    color:var(--brass);
+    font-weight:450;
+  }
+  .hero-sub{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-top:44px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .hero-copy{
+    max-width:440px;
+    font-size:16px;
+    line-height:1.65;
+    color:rgba(241,236,224,0.78);
+  }
+  .hero-stats{
+    display:flex; gap:34px;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:34px;
+    color:var(--ivory);
+  }
+  .stat .lbl{
+    margin-top:4px;
+    color:rgba(241,236,224,0.55);
+  }
+  .scroll-cue{
+    position:absolute;
+    right:32px; bottom:-6px;
+    writing-mode:vertical-rl;
+    color:rgba(241,236,224,0.45);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{
+    content:'';
+    width:1px; height:46px;
+    background:rgba(241,236,224,0.35);
+  }
+
+  /* ---------- WOVEN DIVIDER (signature) ---------- */
+  .weave{
+    height:34px;
+    width:100%;
+    display:block;
+  }
+  .weave path{
+    stroke:var(--brass);
+    stroke-width:1.4;
+    fill:none;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1);
+  }
+  .weave.in path{stroke-dashoffset:0;}
+  .weave.on-ink{background:var(--ink);}
+  .weave.on-ivory{background:var(--ivory);}
+  .weave.on-forest{background:var(--forest);}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:120px 0 100px;
+    background:var(--ivory);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:70px;
+    align-items:start;
+  }
+  .about-grid .tag{color:var(--clay); margin-bottom:22px; display:block;}
+  .about h2{
+    font-size:clamp(30px,3.6vw,46px);
+    font-weight:400;
+    color:var(--ink);
+  }
+  .about h2 em{font-style:italic; color:var(--clay);}
+  .about p.lede{
+    margin-top:26px;
+    font-size:17px;
+    line-height:1.75;
+    color:rgba(23,31,25,0.72);
+    max-width:520px;
+  }
+  .hangtags{
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .hangtag{
+    position:relative;
+    background:var(--ink);
+    color:var(--ivory);
+    padding:22px 24px 20px;
+    border-radius:2px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+  }
+  .hangtag::before{
+    content:'';
+    position:absolute;
+    left:24px; top:-16px;
+    width:1px; height:16px;
+    background:var(--brass);
+  }
+  .hangtag::after{
+    content:'';
+    position:absolute;
+    left:19px; top:-20px;
+    width:11px; height:11px;
+    border:1.4px solid var(--brass);
+    border-radius:50%;
+    background:var(--ivory);
+  }
+  .hangtag .h-num{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    color:var(--brass);
+  }
+  .hangtag .h-label{
+    text-align:right;
+  }
+  .hangtag .h-label .k{display:block; font-family:'Fraunces',serif; font-size:15px; margin-bottom:3px;}
+  .hangtag .h-label .v{color:rgba(241,236,224,0.55); font-size:12px;}
+
+  /* ---------- CATEGORIES ---------- */
+  .categories{
+    background:var(--ink);
+    padding:110px 0 100px;
+    color:var(--ivory);
+  }
+  .cat-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:56px; flex-wrap:wrap;
+  }
+  .cat-head .tag{color:var(--brass); display:block; margin-bottom:18px;}
+  .cat-head h2{font-size:clamp(30px,3.6vw,46px); font-weight:400;}
+  .cat-head p{max-width:360px; color:rgba(241,236,224,0.6); font-size:15px; line-height:1.6;}
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:1px;
+    background:rgba(241,236,224,0.12);
+    border:1px solid rgba(241,236,224,0.12);
+  }
+  .cat-card{
+    background:var(--ink);
+    padding:34px 22px;
+    min-height:280px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+    transition:background 0.4s ease;
+  }
+  .cat-card:hover{background:var(--ink-soft);}
+  .cat-card .c-num{font-family:'Space Mono',monospace; font-size:11px; color:var(--brass);}
+  .cat-card h3{font-size:23px; font-weight:400; margin-top:70px;}
+  .cat-card p{font-size:12.5px; color:rgba(241,236,224,0.55); margin-top:10px; line-height:1.55;}
+  .cat-card .swatch{
+    position:absolute; right:-30px; top:-30px;
+    width:100px; height:100px; border-radius:50%;
+    opacity:0.5; filter:blur(2px);
+  }
+
+  /* ---------- EVENTS ---------- */
+  .events{
+    background:var(--forest);
+    color:var(--ivory);
+    padding:110px 0;
+  }
+  .ev-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:center;
+  }
+  .events .tag{color:var(--brass); display:block; margin-bottom:22px;}
+  .events h2{font-size:clamp(28px,3.4vw,42px); font-weight:400; max-width:420px;}
+  .events h2 em{font-style:italic; color:var(--brass);}
+  .events-list{display:flex; flex-direction:column;}
+  .ev-row{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:22px 0;
+    border-top:1px solid rgba(241,236,224,0.18);
+  }
+  .ev-row:last-child{border-bottom:1px solid rgba(241,236,224,0.18);}
+  .ev-row .e-name{font-family:'Fraunces',serif; font-size:19px;}
+  .ev-row .e-desc{color:rgba(241,236,224,0.6); font-size:13.5px; max-width:340px; margin-top:6px; line-height:1.55;}
+  .ev-row .e-tag{font-family:'Space Mono',monospace; font-size:10.5px; color:var(--brass); white-space:nowrap; padding-top:4px;}
+
+  /* ---------- VISIT ---------- */
+  .visit{
+    background:var(--ivory);
+    padding:110px 0 60px;
+  }
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .visit .tag{color:var(--clay); display:block; margin-bottom:22px;}
+  .visit h2{font-size:clamp(30px,3.6vw,46px); font-weight:400; margin-bottom:34px;}
+  .receipt{
+    background:var(--ink);
+    color:var(--ivory);
+    padding:36px 34px;
+    border-radius:2px;
+    font-family:'Space Mono', monospace;
+  }
+  .receipt .r-title{font-family:'Fraunces',serif; font-size:20px; margin-bottom:22px; color:var(--brass);}
+  .r-row{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:12px 0;
+    border-top:1px dashed rgba(241,236,224,0.25);
+    font-size:12.5px;
+  }
+  .r-row:last-of-type{border-bottom:1px dashed rgba(241,236,224,0.25); margin-bottom:24px;}
+  .r-row .k{color:rgba(241,236,224,0.5);}
+  .r-row .v{text-align:right; max-width:60%;}
+  .r-socials{display:flex; gap:14px; margin-top:4px;}
+  .r-socials a{
+    font-size:11px; text-decoration:none;
+    border:1px solid rgba(241,236,224,0.3);
+    padding:8px 14px; border-radius:2px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .r-socials a:hover{border-color:var(--brass); color:var(--brass);}
+  .map-wrap{
+    border-radius:2px; overflow:hidden;
+    border:1px solid var(--line);
+    filter:grayscale(0.35) contrast(1.05);
+    min-height:340px;
+  }
+  .map-wrap iframe{width:100%; height:100%; min-height:340px; border:0; display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ivory);
+    border-top:1px solid rgba(23,31,25,0.12);
+    padding:34px 0 40px;
+  }
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+  }
+  .foot-row .tag{color:rgba(23,31,25,0.45);}
+  .foot-row .wordmark{color:var(--ink); font-size:16px;}
+  .foot-row .wordmark em{color:var(--clay);}
+
+  @media (max-width: 860px){
+    .navlinks{
+      position:fixed; top:0; right:0; height:100vh; width:78vw; max-width:320px;
+      background:var(--ink); flex-direction:column; align-items:flex-start;
+      padding:100px 30px; gap:26px;
+      transform:translateX(100%); transition:transform 0.35s ease;
+    }
+    .navlinks.open{transform:translateX(0);}
+    .navtoggle{display:block;}
+    .about-grid, .ev-grid, .visit-grid{grid-template-columns:1fr;}
+    .cat-grid{grid-template-columns:repeat(2, 1fr);}
+    .hero-sub{flex-direction:column; align-items:flex-start;}
+    .scroll-cue{display:none;}
+  }
+  @media (max-width:480px){
+    .cat-grid{grid-template-columns:1fr 1fr;}
+    .container{padding:0 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .weave path{transition:none; stroke-dashoffset:0;}
+    html{scroll-behavior:auto;}
+  }
+
+  :focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wordmark">THE ARTISANAL <em>GALLERY</em></div>
+  <div class="navlinks" id="navlinks">
+    <a href="#about">About</a>
+    <a href="#categories">Collections</a>
+    <a href="#events">Events</a>
+    <a href="#visit" class="cta">Visit Us</a>
+  </div>
+  <button class="navtoggle" id="navtoggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow tag">Gigiri · Nairobi</div>
+    <h1>A destination<br>concept store <span class="accent">for African craft.</span></h1>
+    <div class="hero-sub">
+      <p class="hero-copy">Eighty-plus brands, one address on Tumbili Road. Fashion, jewellery, home, wellness and gifting, curated under a single roof for shoppers who want the story behind the object.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="num">80+</div>
+          <div class="tag lbl">Brands housed</div>
+        </div>
+        <div class="stat">
+          <div class="num">4.7</div>
+          <div class="tag lbl">Google rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue tag">Scroll</div>
+</section>
+
+<svg class="weave on-ink" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 Q 25 2, 50 17 T 100 17 T 150 17 T 200 17 T 250 17 T 300 17 T 350 17 T 400 17 T 450 17 T 500 17 T 550 17 T 600 17 T 650 17 T 700 17 T 750 17 T 800 17 T 850 17 T 900 17 T 950 17 T 1000 17 T 1050 17 T 1100 17 T 1150 17 T 1200 17"/>
+</svg>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="tag">The curation</span>
+      <h2>Every shelf is <em>edited</em>, not just stocked.</h2>
+      <p class="lede">The Artisanal Gallery brings together fashion, homeware, jewellery, wellness and gifting from independent African makers, arranged the way a gallery hangs a show rather than the way a shop fills a rail. Staff know the maker behind each piece, and the collection turns over as new artisans are discovered.</p>
+      <p class="lede">It's the kind of store Nairobi didn't quite have until it opened: part concept boutique, part exhibition space, entirely local.</p>
+    </div>
+    <div class="hangtags">
+      <div class="hangtag">
+        <div class="h-num">01</div>
+        <div class="h-label"><span class="k">80+ brands</span><span class="v">under one roof</span></div>
+      </div>
+      <div class="hangtag">
+        <div class="h-num">02</div>
+        <div class="h-label"><span class="k">5 departments</span><span class="v">fashion · jewellery · home · wellness · gifting</span></div>
+      </div>
+      <div class="hangtag">
+        <div class="h-num">03</div>
+        <div class="h-label"><span class="k">4.7 ★ · 12 reviews</span><span class="v">Google, plus 5★ on Facebook</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="weave on-ink" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 L 30 5 L 60 29 L 90 5 L 120 29 L 150 5 L 180 29 L 210 5 L 240 29 L 270 5 L 300 29 L 330 5 L 360 29 L 390 5 L 420 29 L 450 5 L 480 29 L 510 5 L 540 29 L 570 5 L 600 29 L 630 5 L 660 29 L 690 5 L 720 29 L 750 5 L 780 29 L 810 5 L 840 29 L 870 5 L 900 29 L 930 5 L 960 29 L 990 5 L 1020 29 L 1050 5 L 1080 29 L 1110 5 L 1140 29 L 1170 5 L 1200 29"/>
+</svg>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="cat-head">
+      <div>
+        <span class="tag">Collections</span>
+        <h2>Five departments,<br>one address.</h2>
+      </div>
+      <p>Walk the floor department by department, or ask staff to point you toward a maker whose work matches what you're after.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="swatch" style="background:var(--clay);"></div>
+        <div class="c-num">01 / FASHION</div>
+        <h3>Fashion</h3>
+        <p>Ready-to-wear and accessories from Kenyan and pan-African designers, from everyday pieces to statement wear.</p>
+      </div>
+      <div class="cat-card">
+        <div class="swatch" style="background:var(--brass);"></div>
+        <div class="c-num">02 / JEWELLERY</div>
+        <h3>Jewellery</h3>
+        <p>Handcrafted beadwork, brass and silver pieces made by local jewellers, each with its maker on record.</p>
+      </div>
+      <div class="cat-card">
+        <div class="swatch" style="background:var(--forest);"></div>
+        <div class="c-num">03 / HOME</div>
+        <h3>Home &amp; Decor</h3>
+        <p>Textiles, ceramics and objects that bring craftsmanship from the shop floor into daily use at home.</p>
+      </div>
+      <div class="cat-card">
+        <div class="swatch" style="background:var(--brass); opacity:0.3;"></div>
+        <div class="c-num">04 / WELLNESS</div>
+        <h3>Wellness</h3>
+        <p>Small-batch skincare and body-care lines sourced from independent African wellness brands.</p>
+      </div>
+      <div class="cat-card">
+        <div class="swatch" style="background:var(--clay); opacity:0.4;"></div>
+        <div class="c-num">05 / GIFTING</div>
+        <h3>Gifting</h3>
+        <p>A dedicated corner for gifts and keepsakes, staffed by people happy to help you choose and wrap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="weave on-forest" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 30 C 20 5, 40 5, 60 30 S 100 5, 120 30 S 160 5, 180 30 S 220 5, 240 30 S 280 5, 300 30 S 340 5, 360 30 S 400 5, 420 30 S 460 5, 480 30 S 520 5, 540 30 S 580 5, 600 30 S 640 5, 660 30 S 700 5, 720 30 S 760 5, 780 30 S 820 5, 840 30 S 880 5, 900 30 S 940 5, 960 30 S 1000 5, 1020 30 S 1060 5, 1080 30 S 1120 5, 1140 30 S 1180 5, 1200 30"/>
+</svg>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="container ev-grid">
+    <div>
+      <span class="tag">On the calendar</span>
+      <h2>Beyond retail: <em>exhibitions</em> and artisan showcases.</h2>
+    </div>
+    <div class="events-list">
+      <div class="ev-row">
+        <div>
+          <div class="e-name">Artisan Showcases</div>
+          <div class="e-desc">Rotating in-store features that put a spotlight on individual makers and new arrivals.</div>
+        </div>
+        <div class="e-tag">Ongoing</div>
+      </div>
+      <div class="ev-row">
+        <div>
+          <div class="e-name">Seasonal Exhibitions</div>
+          <div class="e-desc">Themed showcases celebrating contemporary and traditional African art and design.</div>
+        </div>
+        <div class="e-tag">Seasonal</div>
+      </div>
+      <div class="ev-row">
+        <div>
+          <div class="e-name">Private Styling &amp; Gifting</div>
+          <div class="e-desc">One-on-one help for corporate gifting, wardrobe edits, or sourcing a specific piece.</div>
+        </div>
+        <div class="e-tag">By request</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="weave on-ivory" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 17 Q 25 2, 50 17 T 100 17 T 150 17 T 200 17 T 250 17 T 300 17 T 350 17 T 400 17 T 450 17 T 500 17 T 550 17 T 600 17 T 650 17 T 700 17 T 750 17 T 800 17 T 850 17 T 900 17 T 950 17 T 1000 17 T 1050 17 T 1100 17 T 1150 17 T 1200 17" style="stroke:var(--clay);"/>
+</svg>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="container">
+    <span class="tag">Find us</span>
+    <h2>Come see it<br>in person.</h2>
+    <div class="visit-grid">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps?q=The+Artisanal+Gallery+53+Tumbili+Road+Gigiri+Nairobi&output=embed" loading="lazy" allowfullscreen title="Map to The Artisanal Gallery"></iframe>
+      </div>
+      <div class="receipt">
+        <div class="r-title">Visit Details</div>
+        <div class="r-row"><span class="k">ADDRESS</span><span class="v">53 Tumbili Road<br>Gigiri, Nairobi</span></div>
+        <div class="r-row"><span class="k">PHONE</span><span class="v">0713 225 417</span></div>
+        <div class="r-row"><span class="k">HOURS</span><span class="v">Daily, closes 7 PM</span></div>
+        <div class="r-row"><span class="k">RATING</span><span class="v">4.7 ★ Google · 5 ★ Facebook</span></div>
+        <div class="r-socials">
+          <a href="https://www.instagram.com/theartisanalgallery/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/TheArtisanalGallery/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://ke.linkedin.com/company/the-artisanal-gallery" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-row">
+    <div class="wordmark">THE ARTISANAL <em>GALLERY</em></div>
+    <div class="tag">Gigiri, Nairobi · Est. concept store</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const weaves = document.querySelectorAll('.weave');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.4 });
+  weaves.forEach(w => io.observe(w));
+</script>
+
+</body>
+</html>
